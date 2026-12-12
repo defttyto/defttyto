@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="./assets/banner.svg" width="100%" alt="Daniil Kuznetsov — android · automotive · reverse engineering">
+  <img src="./assets/banner.svg" width="100%" alt="Daniil Kuznetsov — developer">
 </p>
 
-### — чем занимаюсь
+### — what I do
 
-- Android-приложения для головных устройств автомобилей: навигация, медиа, голосовой помощник, лаунчеры
-- Разбираю и дорабатываю заводские прошивки: APK, системные службы, локализация
-- Пишу инструменты, которые экономят часы: сборка, установка по adb, индексация прошивок
+- Android apps for car head units: navigation, media, voice assistant, launchers
+- Reverse-engineering and extending stock firmware: APKs, system services, localization
+- Tooling that saves hours: builds, adb deployment, firmware indexing
 
-### — стек
+### — stack
 
 <p>
   <img src="https://img.shields.io/badge/Kotlin-0B0B0B?style=for-the-badge&logo=kotlin&logoColor=C9A86A" alt="Kotlin">
@@ -22,14 +22,7 @@
   <img src="https://img.shields.io/badge/Git-0B0B0B?style=for-the-badge&logo=git&logoColor=C9A86A" alt="Git">
 </p>
 
-### — статистика
-
-<p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=defttyto&show_icons=true&locale=ru&bg_color=0B0B0B&title_color=C9A86A&text_color=E6E6E6&icon_color=C9A86A&ring_color=C9A86A&border_color=2A2A2A&border_radius=12" alt="GitHub stats">
-  <img height="165" src="https://streak-stats.demolab.com?user=defttyto&locale=ru&background=0B0B0B&border=2A2A2A&stroke=2A2A2A&ring=C9A86A&fire=C9A86A&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C9A86A&sideLabels=A3A3A3&dates=6E6E6E&border_radius=12" alt="GitHub streak">
-</p>
-
-### — контакты
+### — contacts
 
 <p>
   <a href="https://github.com/defttyto"><img src="https://img.shields.io/badge/GitHub-0B0B0B?style=for-the-badge&logo=github&logoColor=C9A86A" alt="GitHub"></a>
