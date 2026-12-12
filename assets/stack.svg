@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="64" viewBox="0 0 1200 64" role="img" aria-label="Stack: KOTLIN, JAVA, ANDROID, JETPACK COMPOSE, PYTHON, BASH, LINUX, DOCKER, GIT">
+<style>text{font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:15px;fill:#E6E6E6;letter-spacing:.04em}.q{fill:none;stroke:#C9A86A;stroke-width:1.6}.k{fill:none;stroke:#6A6A6A;stroke-width:1.5}</style>
+<rect width="1200" height="64" rx="10" fill="#0A0A0A"/>
+<path class="k" d="M10 22V10H22M1178 10H1190V22M10 42V54H22M1178 54H1190V42"/>
+<rect class="q" x="40.0" y="28" width="8" height="8"/><text x="58.0" y="37">KOTLIN</text><rect class="q" x="167.8" y="28" width="8" height="8"/><text x="185.8" y="37">JAVA</text><rect class="q" x="277.5" y="28" width="8" height="8"/><text x="295.5" y="37">ANDROID</text><rect class="q" x="414.2" y="28" width="8" height="8"/><text x="432.2" y="37">JETPACK COMPOSE</text><rect class="q" x="623.0" y="28" width="8" height="8"/><text x="641.0" y="37">PYTHON</text><rect class="q" x="750.8" y="28" width="8" height="8"/><text x="768.8" y="37">BASH</text><rect class="q" x="860.5" y="28" width="8" height="8"/><text x="878.5" y="37">LINUX</text><rect class="q" x="979.2" y="28" width="8" height="8"/><text x="997.2" y="37">DOCKER</text><rect class="q" x="1107.0" y="28" width="8" height="8"/><text x="1125.0" y="37">GIT</text>
+<rect x=".5" y=".5" width="1199" height="63" rx="10" fill="none" stroke="#242424"/>
+</svg>
