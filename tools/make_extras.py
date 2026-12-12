@@ -22,16 +22,16 @@ GOLD, BG = mb.GOLD, mb.BG
 
 
 def stack_svg(items):
-    w, h = 1200, 64
+    w, h = 900, 60
     items = [i.upper() for i in items]
     # widths in 0.6em monospace at 15px + padding, spread evenly over the strip
     sizes = [len(i) * 9 + 26 for i in items]
-    gap = (w - 80 - sum(sizes)) / max(1, len(items) - 1)
-    x = 40.0
+    gap = (w - 64 - sum(sizes)) / max(1, len(items) - 1)
+    x = 32.0
     cells = []
     for label, s in zip(items, sizes):
-        cells.append(f'<rect class="q" x="{x:.1f}" y="28" width="8" height="8"/>'
-                     f'<text x="{x + 18:.1f}" y="37">{escape(label)}</text>')
+        cells.append(f'<rect class="q" x="{x:.1f}" y="26" width="8" height="8"/>'
+                     f'<text x="{x + 18:.1f}" y="35">{escape(label)}</text>')
         x += s + gap
     k = 12
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Stack: {escape(', '.join(items))}">
