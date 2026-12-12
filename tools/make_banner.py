@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Generate assets/banner.svg (1200x300) from the owl artwork tools/owl_source.webp.
+"""Generate assets/banner.svg (1200x760 profile card) from the owl artwork tools/owl_source.webp.
 
-    python3 tools/make_banner.py --name "Daniil Kuznetsov" --role "developer" --user housemice
+    python3 tools/make_banner.py --name "Daniil Kuznetsov" --role "software engineer" --user defttyto
+
+Top band: the owl, name and role. Below it: what I do, about, now building, stack
+(texts in INFO below).
 
 The artwork is sampled on its own glyph grid and rebuilt as SVG text rows
 (. : o 0 in three tones) — left wing, right wing and body are separate groups,
@@ -17,7 +20,8 @@ from xml.sax.saxutils import escape
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-W, H = 1200, 300
+W, H = 1200, 760
+BAND = 300                                # owl band height; the info sections sit below it
 GOLD = "#C9A86A"
 BG = "#0A0A0A"
 MONO = "ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -164,6 +168,56 @@ def gold_face():
     return f'<g class="gd">{"".join(out)}</g>'
 
 
+INFO = {
+    "do": [("BACKEND", "Java 21 · Spring Boot · Kafka · Postgres"),
+           ("ANDROID", "Kotlin & Java · services · hardening"),
+           ("REVERSE", "APKs, system services, firmware"),
+           ("TOOLING", "CLI, Python, bots, fast search index"),
+           ("AI AGENTS", "LLM agents working as one team")],
+    "about": ["Software end to end: backend, Android",
+              "and the tooling around them. I take",
+              "systems apart to see how they work —",
+              "and then make them do more."],
+    "now": ("cryptogate", ["crypto buying service on Binance testnet", "Spring Boot · PostgreSQL · Redis · Kafka"]),
+    "stack": ["Java", "Spring Boot", "Kotlin", "Android", "Python", "PostgreSQL", "Kafka", "Docker", "Linux"],
+}
+
+
+def head(x, y, label):
+    return (f'<rect class="q" x="{x}" y="{y - 10}" width="8" height="8"/>'
+            f'<text class="h" x="{x + 18}" y="{y}">{escape(label)}</text>')
+
+
+def info():
+    out = [f'<path class="rule" d="M52 {BAND + 8}H{W - 52}"/>']
+    y = BAND + 52
+    out.append(head(52, y, "WHAT I DO"))
+    for i, (k, v) in enumerate(INFO["do"]):
+        yy = y + 40 + i * 33
+        out.append(f'<text class="lk" x="52" y="{yy}">{escape(k)}</text><text class="tx" x="196" y="{yy}">{escape(v)}</text>')
+    xr = 712
+    out.append(head(xr, y, "ABOUT"))
+    for i, line in enumerate(INFO["about"]):
+        out.append(f'<text class="tx" x="{xr}" y="{y + 40 + i * 28}">{escape(line)}</text>')
+    yn = y + 40 + len(INFO["about"]) * 28 + 26
+    out.append(head(xr, yn, "NOW BUILDING"))
+    name, lines = INFO["now"]
+    out.append(f'<text class="lk" x="{xr}" y="{yn + 40}">{escape(name.upper())}</text>')
+    for i, line in enumerate(lines):
+        out.append(f'<text class="tx" x="{xr}" y="{yn + 68 + i * 28}">{escape(line)}</text>')
+    ys = H - 112
+    out.append(head(52, ys, "STACK"))
+    items = [i.upper() for i in INFO["stack"]]
+    sizes = [len(i) * 10.2 + 22 for i in items]
+    gap = (W - 104 - sum(sizes)) / (len(items) - 1)
+    x = 52.0
+    for label, s in zip(items, sizes):
+        out.append(f'<rect class="q f" x="{x:.1f}" y="{ys + 30}" width="8" height="8"/>'
+                   f'<text class="st" x="{x + 16:.1f}" y="{ys + 39}">{escape(label)}</text>')
+        x += s + gap
+    return "".join(out)
+
+
 def typed(text, x0, y, adv, cls, t0, dt):
     return "".join(
         f'<text class="{cls}" x="{f(x0 + i * adv + adv / 2)}" y="{y}" style="animation-delay:{t0 + i * dt:.2f}s">{escape(ch)}</text>'
@@ -172,7 +226,7 @@ def typed(text, x0, y, adv, cls, t0, dt):
 
 def build(name, role, user, parts):
     name, role = name.upper(), role.upper()
-    x0, avail = 930, 236
+    x0, avail = 914, 226
     adv1 = min(15.0, avail / len(name))
     adv2 = min(15.0, avail / len(role))
     fs1, fs2 = round(adv1 / 0.6), round(adv2 / 0.6)
@@ -195,7 +249,13 @@ text{{font-family:{MONO}}}
 @keyframes tw{{50%{{opacity:.25}}}}
 .p{{fill:none;stroke:#BDBDBD;stroke-opacity:.6;stroke-width:1;animation:fall 30s linear infinite}}.pg{{stroke:{GOLD};stroke-opacity:.9}}
 @keyframes fall{{0%{{transform:translate(0,-330px) rotate(0)}}25%{{transform:translate(8px,-165px) rotate(45deg)}}50%{{transform:translate(-4px,0) rotate(90deg)}}75%{{transform:translate(7px,165px) rotate(135deg)}}100%{{transform:translate(0,330px) rotate(180deg)}}}}
-.lb{{fill:#7A7A7A;font-size:12px}}
+.lb{{fill:#7A7A7A;font-size:13px}}
+.rule{{stroke:#262626;stroke-width:1;stroke-dasharray:2 5}}
+.q{{fill:none;stroke:{GOLD};stroke-width:1.6}}.q.f{{fill:{GOLD};fill-opacity:.18}}
+.h{{fill:{GOLD};font-size:14px;letter-spacing:.18em}}
+.lk{{fill:#F2F2F2;font-size:16px;font-weight:600;letter-spacing:.06em}}
+.tx{{fill:#A8A8A8;font-size:18px}}
+.st{{fill:#E6E6E6;font-size:17px;letter-spacing:.02em}}
 .n,.r{{text-anchor:middle;animation:t 1ms backwards}}
 .n{{fill:#F2F2F2;font-size:{fs1}px}}.r{{fill:{GOLD};font-size:{fs2}px}}
 @keyframes t{{from,to{{opacity:0}}}}
@@ -218,6 +278,7 @@ text{{font-family:{MONO}}}
 <title>{escape(name)} — {escape(role)}</title>
 <style>{css}</style>
 <defs>
+<clipPath id="band"><rect width="{W}" height="{BAND}"/></clipPath>
 <clipPath id="card"><rect width="{W}" height="{H}" rx="12"/></clipPath>
 <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r=".8" fill="#242424"/></pattern>
 </defs>
@@ -225,15 +286,16 @@ text{{font-family:{MONO}}}
 <rect width="{W}" height="{H}" fill="{BG}"/>
 <rect width="{W}" height="{H}" fill="url(#dots)"/>
 {sparkles(rng)}
-{particles(rng)}
+<g clip-path="url(#band)">{particles(rng)}</g>
 <g class="wl">{text_group(parts["l"])}</g>
 <g class="wr">{text_group(parts["r"])}</g>
 {text_group(parts["c"])}
 {gold_face()}
 {corners}
 <text class="lb" x="52" y="48">github.com/{escape(user)}</text>
-<text class="lb" x="52" y="262">{{ code · build · improve }}</text>
-<text class="lb" x="{W - 52}" y="262" text-anchor="end">// since 2003</text>
+{info()}
+<text class="lb" x="52" y="{H - 38}">{{ code · build · improve }}</text>
+<text class="lb" x="{W - 52}" y="{H - 38}" text-anchor="end">// since 2003</text>
 <text class="lb" x="{x0}" y="{y0}" style="font-size:14px;fill:#A8A8A8">$ whoami</text>
 {typed(name, x0, y1, adv1, "n", t0, dt1)}
 {typed(role, x0, y2, adv2, "r", t2, dt2)}
