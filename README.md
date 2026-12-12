@@ -25,7 +25,7 @@
 ### — статистика
 
 <p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=defttyto&show_icons=true&include_all_commits=true&count_private=true&locale=ru&bg_color=0B0B0B&title_color=C9A86A&text_color=E6E6E6&icon_color=C9A86A&ring_color=C9A86A&border_color=2A2A2A&border_radius=12" alt="GitHub stats">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=defttyto&show_icons=true&locale=ru&bg_color=0B0B0B&title_color=C9A86A&text_color=E6E6E6&icon_color=C9A86A&ring_color=C9A86A&border_color=2A2A2A&border_radius=12" alt="GitHub stats">
   <img height="165" src="https://streak-stats.demolab.com?user=defttyto&locale=ru&background=0B0B0B&border=2A2A2A&stroke=2A2A2A&ring=C9A86A&fire=C9A86A&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C9A86A&sideLabels=A3A3A3&dates=6E6E6E&border_radius=12" alt="GitHub streak">
 </p>
 
