@@ -22,7 +22,7 @@ GOLD, BG = mb.GOLD, mb.BG
 
 
 def stack_svg(items):
-    w, h = 900, 60
+    w, h = 1000, 60
     items = [i.upper() for i in items]
     # widths in 0.6em monospace at 15px + padding, spread evenly over the strip
     sizes = [len(i) * 9 + 26 for i in items]
